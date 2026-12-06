@@ -14,7 +14,41 @@ void main() {
     await tester.pumpWidget(const CSTTechFest());
     await tester.pump();
 
-    expect(find.text('Enter Event Hub'), findsOneWidget);
-    expect(find.text('CST Tech Fest\n2027'), findsOneWidget);
+    expect(find.text('Join now'), findsOneWidget);
+    expect(find.text('CST TECH FEST\n2027'), findsOneWidget);
+  });
+
+  testWidgets('Home screen has an image slot and filters the schedule', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const CSTTechFest());
+    await tester.tap(find.text('Join now'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('FEATURED EVENT'), findsOneWidget);
+    expect(find.text('CST Tech Fest 2027'), findsOneWidget);
+    expect(find.text('Opening Keynote: Future of Computing'), findsOneWidget);
+    expect(find.text('AI, Data Science & Cyber Defense Panel'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('Afternoon'));
+    await tester.tap(find.text('Afternoon'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('AI, Data Science & Cyber Defense Panel'), findsOneWidget);
+    expect(find.text('Opening Keynote: Future of Computing'), findsNothing);
+  });
+
+  testWidgets('Registration form no longer offers an e-certificate', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const CSTTechFest());
+    await tester.tap(find.text('Join now'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Proceed to Registration'));
+    await tester.tap(find.text('Proceed to Registration'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Year and Section'), findsOneWidget);
+    expect(find.textContaining('Certificate'), findsNothing);
   });
 }

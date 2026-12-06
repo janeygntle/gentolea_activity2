@@ -22,8 +22,7 @@ flutter:
 
   # Asset image declarations
   assets:
-    - assets/images/bg.png
-    - assets/images/cst logo.png
+    - assets/images/
 
   # Custom fonts declaration
   fonts:
